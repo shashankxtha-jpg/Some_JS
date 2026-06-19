@@ -1,0 +1,19 @@
+//<----Properties------->
+ //setInterval, clearInterval
+
+ //<----Methods----->
+//.padstart(), String(), Number()
+//ForEach(), map(), filter(), reduce(), find(), findIndex()
+//Date.now()
+
+//imp ternary operator 
+// condition ? true : false
+
+
+//for....of 
+//for....in
+
+//callback hell
+//new Promise((resolve, reject) =>{}).then().catch()
+
+//async function, await
