@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        section{
+            height: 700px;
+            display: grid;
+            grid-template-columns: 200px 200px 200px;
+            grid-template-rows: 200px 200px 200px; 
+            gap: 5px;
+            justify-content: center;
+            align-content: center;
+        }
+        .box{
+            border: 3px solid black;  
+            text-align: center;
+            font-size: 50px;  
+            font-weight: bold;     
+            align-content: center;
+        }
+        main{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </section>
+        <div id="reset">
+            <button onclick="resetGame()">Reset Game</button>
+        </div>
+    </main>
+</body>
+
+<script>
+    const boxes = document.querySelectorAll(".box");
+    let currentmark = "O";
+
+   boxes.forEach((box) => {
+    box.addEventListener('click', () => {
+
+        if(gameOver) return; 
+
+        if(box.textContent === ""){
+            box.textContent = currentmark;
+
+            checkWinner(); 
+
+            if(!gameOver){
+                currentmark = currentmark === "O" ? "X" : "O";
+            }
+        }
+    });
+});
+
+    let gameOver = false;
+
+const winPatterns = [
+    [0,1,2], [3,4,5], [6,7,8], // rows
+    [0,3,6], [1,4,7], [2,5,8], // columns
+    [0,4,8], [2,4,6]           // diagonals
+];
+
+const checkWinner = ()=>{
+    for(let pattern of winPatterns){
+        let pos1 = boxes[pattern[0]].textContent;
+        let pos2 = boxes[pattern[1]].textContent;
+        let pos3 = boxes[pattern[2]].textContent;
+        
+        if(pos1 != "" && pos2 != "" && pos3 != ""){
+            if(pos1 == pos2 && pos1 == pos3){
+                alert(`${pos1} is the winner`);
+                gameOver = true;
+            }
+            }
+        }
+
+        let draw = true;
+
+        boxes.forEach((box) => {
+            if(box.textContent === ""){
+                draw = false;
+            }
+        });
+
+        if(draw && !gameOver){
+            alert("It's a draw!");
+            gameOver = true;
+        }
+    }
+
+
+
+function resetGame(){
+    boxes.forEach((box) => {
+        box.textContent = "";
+    });
+    currentmark = "O";
+    gameOver = false;
+}
+</script>
+</html>

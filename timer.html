@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        main{
+            align-content: center;
+            justify-content: center;
+            height: 600px ;
+
+        }
+        #display{
+            display: flex;
+            justify-content: center;
+            font-size: 50px;
+        }
+        button{
+            height: 50px;
+            width: 90px;
+        }
+
+        #buttons{
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+            <div id="display" style="display: flex;;">
+                <div id="hour">00</div> :
+                <div id="min">00</div> :
+                <div id="second">00</div> :
+                <div id="ms">000</div>
+            </div>
+            <div id="buttons">
+            <button id="start" onclick="starttimer()">Start</button>
+            <button id="stop" onclick="stoptimer()">Stop</button>
+            <button id="reset" onclick="resettimer()">Reset</button>
+        </div>
+        </main>
+    
+</body>
+
+<script>
+
+    //<------Doesn't work properly, for milliseconds------>
+
+    // let seconds = 0;
+    // let minute = 0;
+    // let hour = 0;
+    // let interval = null;
+
+    // const formattimer = (time) => {
+    //     return String(time).padStart(2, "0");
+    // }
+
+    // const format = (ms) => {
+    //     return String(ms).padStart(3, "0");
+    // }
+
+
+    // const starttimer = () =>{
+    //     if(!interval){
+    //     interval = setInterval(() => {
+    //         seconds += 20;
+    //         document.getElementById("second").innerHTML = formattimer(seconds); 
+    //         if(seconds >= 60){
+    //             minute += 30;
+    //             document.getElementById("min").innerHTML = formattimer(minute);
+    //             seconds = 0;
+    //             document.getElementById("second").innerHTML = formattimer(seconds);
+    //         }
+    //         if(minute >= 60){
+    //             hour++;
+    //             document.getElementById("hour").innerHTML = formattimer(hour);
+    //             minute = 0;
+    //             document.getElementById("min").innerHTML = formattimer(minute);
+    //         }
+    //     }, 1000);
+
+    // }
+    // }
+
+
+    let elapsedTime = 0;
+    let startTime = 0;
+    let now = Date.now();
+    let timer = null;
+    let isRunning = false;
+
+     const formattimer = (time) => {
+        return String(time).padStart(2, "0");
+    }
+
+    const format = (ms) => {
+        return String(ms).padStart(3, "0");
+    }
+
+    const starttimer = () => {
+        if(!isRunning){
+            startTime = Date.now() - elapsedTime;
+            timer = setInterval(update, 10);
+            isRunning = true;
+        }
+    }
+
+    const stoptimer = () => {
+        clearInterval(timer)
+        isRunning = false;
+    }
+
+    const resettimer = () => {
+        stoptimer();
+        elapsedTime = 0;
+        millisec = 0;
+        seconds = 0;
+        minute = 0;
+        hour = 0;
+        document.getElementById("ms").innerHTML = format(millisec);
+        document.getElementById("second").innerHTML = formattimer(seconds);
+        document.getElementById("min").innerHTML = formattimer(minute);
+        document.getElementById("hour").innerHTML = formattimer(hour);
+    }
+
+    const update = function(){
+        const currentTime = Date.now();
+        elapsedTime = currentTime - startTime;
+
+        let hour = Math.floor(elapsedTime / (1000 * 60 * 60));
+        let min = Math.floor(elapsedTime / (1000 * 60 ) % 60);
+        let sec = Math.floor(elapsedTime / (1000) % 60);
+        let ms = Math.floor(elapsedTime % 1000);  
+
+        document.getElementById("hour").innerHTML = formattimer(hour);
+        document.getElementById("min").innerHTML = formattimer(min);
+        document.getElementById("second").innerHTML = formattimer(sec);
+        document.getElementById("ms").innerHTML = format(ms);
+
+    }
+</script>
+
+</html>
